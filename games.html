@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoPlay Interativo - Mini-jogos</title>
+   <!-- Ícone da aba -->
+  <link rel="icon" type="image/jpeg" href="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg">
+
+  <!-- Fonte moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="games.css">
+  
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="header">
+    <div class="logo-title-group">
+      <img src="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg" alt="Logo EcoPlay" class="logo-circular">
+      <h1>EcoPlay Interativo - Mini-jogos</h1>
+    </div>
+    <div class="hamburger-menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- Menu -->
+  <nav class="main-navigation" id="mainMenu">
+    <ul>
+      <li><a href="#" onclick="navigateTo('index.html')">📖 Storytelling</a></li>
+      <li><a href="#" onclick="navigateTo('dashboard.html')">📊 Dashboard</a></li>
+      <li><a href="#" onclick="navigateTo('games.html')">🎮 Mini-jogos</a></li>
+      <li><a href="#" onclick="navigateTo('mapa.html')">🗺️ Mapa Interativo</a></li>
+      <li><a href="#" onclick="navigateTo('colaborativo.html')">🤝 Plataforma Colaborativa</a></li>
+    </ul>
+  </nav>
+
+  <!-- Conteúdo principal -->
+  <section class="games-section">
+    <h2>🎮 Mini-jogos Sustentáveis</h2>
+    <p>Explore jogos criados em plataformas como <strong>Scratch</strong> para aprender brincando sobre sustentabilidade.</p>
+
+    <div class="games-cards">
+      <div class="game-card">
+        <h3>♻️ Reciclagem Divertida</h3>
+        <p>Separe corretamente os resíduos e ganhe pontos!</p>
+        <a href="jogo1.html" class="btn-play" onclick="navigateTo('jogo1.html'); return false;">Jogar</a>
+      </div>
+
+      <div class="game-card">
+        <h3>⚡ Energia Limpa</h3>
+        <p>Descubra como gerar energia renovável e salvar o planeta.</p>
+        <a href="jogo2.html" class="btn-play" onclick="navigateTo('jogo2.html'); return false;">Jogar</a>
+      </div>
+
+      <div class="game-card">
+        <h3>🌍 Missão Sustentável</h3>
+        <p>Complete desafios e torne-se um herói ecológico.</p>
+        <a href="jogo3.html" class="btn-play" onclick="navigateTo('jogo3.html'); return false;">Jogar</a>
+      </div>
+    </div>
+  </section>
+   
+  
+  <footer class="footer">
+  <p>© 2026 EcoPlay Interativo | 👥 Equipe EcoPlay feito no Visual Studio Code</p>
+  
+  <div class="team-credits">
+    <h4>👥 Equipe EcoPlay</h4>
+    <ul>
+      <li>Daniel – programador e desenvolvedor</li>
+      <li>Giovanna – Conteúdo e Pesquisa </li>
+      <li>Letícia – Design e Interface</li>
+      <li>Caio – pesquisa de videos </li>
+      <li>Willian – Gamificação e Interatividade</li>
+    </ul>
+  </div>
+</footer>
+
+  <!-- Scripts -->
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mainMenu');
+      const icon = document.querySelector('.hamburger-menu');
+      menu.classList.toggle('active');
+      icon.classList.toggle('active');
+    }
+
+    function navigateTo(page) {
+      document.body.classList.add('page-flip');
+      setTimeout(() => {
+        window.location.href = page;
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

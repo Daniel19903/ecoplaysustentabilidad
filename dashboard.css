@@ -1,0 +1,198 @@
+/* Estilo geral */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: url('https://th.bing.com/th/id/R.269c6e0879ccbe2aea16511eb3d4acd1?rik=PkJWHRUIVFDKkg&pid=ImgRaw&r=0') no-repeat center center fixed;
+  background-size: cover;
+  background-color: #111;
+  color: #e0e0e0;
+  line-height: 1.6;
+  perspective: 1200px;
+}
+
+/* Cabeçalho */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+.logo-title-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-circular {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.logo-title-group h1 {
+  font-size: 1.6em;
+  margin: 0;
+  color: #90ee90;
+}
+
+/* Conteúdo principal */
+.dashboard-section {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 40px;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 15px;
+  backdrop-filter: blur(6px);
+  text-align: center;
+  animation: fadeIn 1.5s ease-in;
+}
+
+.dashboard-section h2 {
+  color: #ffd700;
+  margin-bottom: 15px;
+}
+
+.dashboard-section p {
+  font-size: 1.1em;
+  margin-bottom: 30px;
+}
+
+/* Cards */
+.dashboard-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.card {
+  background: rgba(255,255,255,0.1);
+  padding: 25px;
+  border-radius: 12px;
+  width: 260px;
+  text-align: center;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  background: rgba(255,255,255,0.2);
+}
+
+/* Conteúdo dinâmico */
+.topic-content {
+  margin: 30px auto;
+  max-width: 900px;
+  padding: 25px;
+  background-color: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  text-align: left;
+  font-size: 1.05em;
+  color: #e0e0e0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+/* Gráfico */
+.chart-section {
+  margin-top: 50px;
+  padding: 30px;
+  background-color: rgba(0,0,0,0.7);
+  border-radius: 15px;
+}
+
+.chart-section h3 {
+  color: #32cd32;
+  margin-bottom: 20px;
+}
+
+/* Mensagem motivacional */
+.quote {
+  margin-top: 40px;
+  font-style: italic;
+  font-size: 1.2em;
+  color: #ffd700;
+  border-left: 4px solid #32cd32;
+  padding-left: 15px;
+}
+
+/* Rodapé */
+.footer {
+  margin-top: 60px;
+  padding: 20px;
+  background-color: rgba(0,0,0,0.8);
+  text-align: center;
+  font-size: 0.9em;
+  color: #ccc;
+  border-top: 2px solid #32cd32;
+}
+
+/* ===== Ícone hambúrguer ===== */
+.hamburger-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.hamburger-menu span {
+  width: 30px;
+  height: 4px;
+  background-color: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* ===== Menu lateral ===== */
+.main-navigation {
+  position: absolute;
+  top: 70px;
+  right: 30px;
+  background-color: rgba(0, 0, 0, 0.95);
+  border-radius: 12px;
+  overflow: hidden;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s ease;
+  z-index: 1000;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+}
+
+.main-navigation.active {
+  transform: scaleY(1);
+}
+
+.main-navigation ul {
+  list-style: none;
+  margin: 0;
+  padding: 20px 0;
+}
+
+.main-navigation ul li {
+  margin: 10px 0;
+}
+
+.main-navigation ul li a {
+  display: block;
+  padding: 12px 25px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: background 0.3s ease, padding-left 0.3s ease;
+}
+
+.main-navigation ul li a:hover {
+  background-color: #32cd32;
+  padding-left: 30px;
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reciclagem Inteligente</title>
+  <link rel="icon" type="image/jpeg" href="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg">
+  <link rel="stylesheet" href="reciclagem.css">
+</head>
+<body>
+
+  <!-- Cabeçalho com logo e título -->
+  <header class="header">
+    <div class="logo-title-group">
+      <img src="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg" 
+           alt="Logo EcoPlay" class="logo-circular">
+      <h1>EcoPlay Interativo – Reciclagem Inteligente</h1>
+    </div>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <section class="content">
+    <p>
+      A reciclagem é essencial para reduzir o impacto ambiental e dar nova vida aos materiais.  
+      Aqui você aprenderá como separar corretamente os resíduos e verá exemplos práticos.
+    </p>
+
+   <!-- Vídeo explicativo -->
+<div class="video-container">
+  <iframe src="https://www.youtube.com/embed/ITur0JNJZos" 
+    title="IMPORTÂNCIA DA RECICLAGEM" frameborder="0" allowfullscreen></iframe>
+</div>
+
+    <!-- Mensagem motivacional -->
+    <blockquote class="quote">
+      "Reciclar é reinventar o futuro. Cada escolha transforma o planeta."
+    </blockquote>
+
+    <!-- Blocos informativos extras -->
+    <div class="info-blocks">
+      <div class="info-card">
+        <h3>⏳ Tempo de Decomposição</h3>
+        <p>Papel: 6 meses • Plástico: 400 anos • Vidro: 1.000 anos</p>
+      </div>
+      <div class="info-card">
+        <h3>🔁 Os 10 R’s da Sustentabilidade</h3>
+        <p>Repensar, Recusar, Reduzir, Reutilizar, Reciclar, Reparar, Restaurar, Remanufaturar, Redirecionar, Responsabilizar.</p>
+      </div>
+      <div class="info-card">
+        <h3>🚛 Logística Reversa</h3>
+        <p>Empresas recolhem produtos usados para reaproveitamento. Ex: pilhas, eletrônicos, embalagens retornáveis.</p>
+      </div>
+    </div>
+
+    <!-- Botão para voltar -->
+    <div class="back-button">
+      <button onclick="goBack()">⬅️ Voltar</button>
+    </div>
+  </section>
+
+
+  <!-- Script para swipe -->
+  <script>
+    let startX = 0;
+    let endX = 0;
+    const cardContainer = document.body;
+
+    cardContainer.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+    });
+    cardContainer.addEventListener("touchend", (e) => {
+      endX = e.changedTouches[0].clientX;
+      handleSwipe();
+    });
+    cardContainer.addEventListener("mousedown", (e) => {
+      startX = e.clientX;
+    });
+    cardContainer.addEventListener("mouseup", (e) => {
+      endX = e.clientX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      const diff = endX - startX;
+      if (diff > 50) {
+        document.body.classList.add('page-flip-back');
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 1000);
+      } else if (diff < -50) {
+        document.body.classList.add('page-flip');
+        setTimeout(() => {
+          window.location.href = "energia.html";
+        }, 1000);
+      }
+    }
+
+    function goBack() {
+      document.body.classList.add('page-flip-back');
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>

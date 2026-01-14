@@ -1,0 +1,342 @@
+/* === Estilo Geral === */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: url('https://th.bing.com/th/id/R.269c6e0879ccbe2aea16511eb3d4acd1?rik=PkJWHRUIVFDKkg&pid=ImgRaw&r=0') no-repeat center center fixed;
+  background-size: cover;
+  background-color: #000;
+  color: #fff;
+}
+
+/* === Cabeçalho === */
+.header {
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.logo-title-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-circular {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 2px solid #ffd700;
+}
+
+.header h1 {
+  font-size: 1.6em;
+  color: #ffd700;
+  margin: 0;
+}
+
+/* === Ícone hambúrguer === */
+.hamburger-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.hamburger-menu span {
+  width: 30px;
+  height: 4px;
+  background-color: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* === Menu lateral === */
+.main-navigation {
+  position: absolute;
+  top: 70px;
+  right: 30px;
+  background-color: rgba(0, 0, 0, 0.95);
+  border-radius: 8px;
+  overflow: hidden;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+.main-navigation.active {
+  transform: scaleY(1);
+}
+
+.main-navigation ul {
+  list-style: none;
+  margin: 0;
+  padding: 15px 0;
+}
+
+.main-navigation ul li {
+  margin: 8px 0;
+}
+
+.main-navigation ul li a {
+  display: block;
+  padding: 12px 25px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s ease, padding-left 0.3s ease;
+}
+
+.main-navigation ul li a:hover {
+  background-color: #32cd32;
+  border-radius: 6px;
+  padding-left: 30px;
+}
+
+/* === Área colaborativa === */
+.collab-section {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 40px;
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.collab-section h2 {
+  color: #ffd700;
+  margin-bottom: 25px;
+  font-size: 2.5em;
+  font-weight: 700;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+}
+
+.collab-section p {
+  font-size: 1.2em;
+  margin-bottom: 25px;
+  color: #ddd;
+}
+
+/* === Botão Novo aviso === */
+.btn-new {
+  background-color: #32cd32;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 1em;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.btn-new:hover {
+  background-color: #228b22;
+  transform: scale(1.05);
+}
+
+/* === Formulário de postagem === */
+.collab-form {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  border-radius: 12px;
+  text-align: left;
+  max-width: 700px;
+  margin: 0 auto 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+.collab-form input[type="text"],
+.collab-form input[type="url"],
+.collab-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1em;
+  background-color: #f5f5f5;
+  color: #111;
+}
+
+.collab-form textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+/* === Ícones de ferramentas === */
+.tool-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.tool-icons button {
+  background-color: transparent;
+  border: none;
+  font-size: 1.6em;
+  color: #ffd700;
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.tool-icons button:hover {
+  transform: scale(1.2);
+  color: #ffa500;
+}
+
+/* === Botões de ação === */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.actions button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.actions button:first-child {
+  background-color: #ccc;
+  color: #111;
+}
+
+.btn-post {
+  background-color: #ffd700;
+  color: #111;
+  box-shadow: 0 0 10px #ffd700;
+}
+
+.btn-post:hover {
+  background-color: #ffa500;
+  color: #fff;
+}
+
+/* === Regras de uso === */
+.restrictions {
+  margin-top: 20px;
+  font-size: 0.9em;
+  color: #ffcccb;
+}
+
+/* === Postagens da comunidade === */
+.community-posts {
+  margin-top: 40px;
+  text-align: left;
+}
+
+.community-posts h3 {
+  color: #32cd32;
+  margin-bottom: 15px;
+}
+
+.post {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.post p {
+  margin: 5px 0;
+}
+
+.post a {
+  color: #ffd700;
+  text-decoration: underline;
+}
+
+/* === Modal YouTube === */
+.youtube-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.youtube-content {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  color: #111;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.youtube-content h3 {
+  margin-bottom: 15px;
+  color: #203a43;
+}
+
+.youtube-content input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.youtube-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.youtube-actions button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.youtube-actions button:first-child {
+  background-color: #ccc;
+  color: #111;
+}
+
+.youtube-actions button:last-child {
+  background-color: #32cd32;
+  color: #fff;
+}
+
+/* === Rodapé === */
+.footer {
+  margin-top: 60px;
+  padding: 20px;
+  background-color: rgba(0,0,0,0.8);
+  text-align: center;
+  color: #888;
+  font-size: 0.9em;
+}
+
+.footer a {
+  color: #32cd32;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer p {
+  margin: 5px 0;
+}

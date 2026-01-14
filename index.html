@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoPlay Interativo</title>
+
+  <!-- Ícone da aba -->
+  <link rel="icon" type="image/jpeg" href="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg">
+
+  <!-- Fonte moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="header">
+    <div class="logo-title-group">
+      <img src="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg" alt="Logo EcoPlay" class="logo-circular">
+      <h1>EcoPlay Interativo</h1>
+    </div>
+
+    <!-- Ícone hambúrguer -->
+    <div class="hamburger-menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- Menu -->
+  <nav class="main-navigation" id="mainMenu">
+    <ul>
+      <li><a href="#" onclick="navigateTo('index.html')">📖 Storytelling</a></li>
+      <li><a href="#" onclick="navigateTo('dashboard.html')">📊 Dashboard</a></li>
+      <li><a href="#" onclick="navigateTo('games.html')">🎮 Mini-jogos</a></li>
+      <li><a href="#" onclick="navigateTo('mapa.html')">🗺️ Mapa Interativo</a></li>
+      <li><a href="#" onclick="navigateTo('colaborativo.html')">🤝 Plataforma Colaborativa</a></li>
+    </ul>
+  </nav>
+
+  <!-- Apresentação -->
+  <section id="intro" class="intro-section">
+    <h2>🌍 Sobre o Projeto EcoPlay</h2>
+    <p>
+      O <strong>EcoPlay Interativo</strong> é uma plataforma educacional gamificada que une diversão e aprendizado
+      para promover práticas sustentáveis. Nosso objetivo é mostrar que pequenas atitudes podem gerar grandes impactos
+      positivos no meio ambiente.
+    </p>
+
+    <!-- Blocos informativos -->
+    <div class="info-blocks">
+      <div class="info-card" onclick="navigateTo('reciclagem.html')">
+        <h3>♻️ Reciclagem Inteligente</h3>
+        <p>Aprenda a separar corretamente os resíduos e descubra como cada material pode ganhar uma nova vida.</p>
+      </div>
+      
+      <div class="info-card" onclick="navigateTo('energia.html')">
+        <h3>⚡ Energia Limpa</h3>
+        <p>Explore soluções de energia renovável e entenda como reduzir o consumo de recursos naturais.</p>
+      </div>
+
+      <div class="info-card" onclick="navigateTo('acoes.html')">
+        <h3>🌱 Ações Sustentáveis</h3>
+        <p>Descubra atitudes simples que você pode adotar no dia a dia para proteger o planeta.</p>
+      </div>
+    </div>
+
+    <!-- Chamadas interativas -->
+    <div class="interactive-call">
+      <h3>✨ Como funciona?</h3>
+      <ul>
+        <li>📊 Explore dashboards com dados reais sobre sustentabilidade.</li>
+        <li>🎮 Divirta-se com mini-jogos educativos e desafios interativos.</li>
+        <li>🗺️ Navegue em mapas interativos e descubra problemas ambientais locais e globais.</li>
+        <li>🤝 Colabore com ideias e soluções junto à comunidade EcoPlay.</li>
+      </ul>
+    </div>
+
+    <!-- Mensagem motivacional -->
+    <blockquote class="quote">
+      "Cada escolha conta. Juntos podemos transformar conhecimento em ação e construir um futuro mais verde."
+    </blockquote>
+  </section>
+
+ 
+    <div id="story-result" class="story-result"></div>
+  </section>
+
+<footer class="footer">
+  <p>© 2026 EcoPlay Interativo | 👥 Equipe EcoPlay feito no Visual Studio Code</p>
+  
+  <div class="team-credits">
+    <h4>👥 Equipe EcoPlay</h4>
+    <ul>
+      <li>Daniel – programador e desenvolvedor</li>
+      <li>Giovanna – Conteúdo e Pesquisa </li>
+      <li>Letícia – Design e Interface</li>
+      <li>Caio – pesquisa de videos </li>
+      <li>Willian – Gamificação e Interatividade</li>
+    </ul>
+  </div>
+  
+  <div class="research-sources">
+    <h4>🔗 Fontes de Pesquisa</h4>
+    <ul>
+      <li><a href="https://www.scielo.br/j/ciedu/a/KqyF5QRqxfLzmkGGWFMvqbQ/" target="_blank">
+        SciELO – Educação Ambiental e Sustentabilidade
+      </a></li>
+      <li><a href="https://biodiversidadebrasil.com.br/pesquisa-e-fontes-para-redacoes-sobre-sustentabilidade-ambiental/" target="_blank">
+        Biodiversidade Brasil – Fontes para Redações sobre Sustentabilidade
+      </a></li>
+      <li><a href="https://revistas.ifpi.edu.br/index.php/rebrape/article/view/175" target="_blank">
+        REBRAPE – Propostas de Educação Ambiental
+      </a></li>
+    </ul>
+  </div>
+</footer>
+
+
+  <!-- Scripts -->
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mainMenu');
+      const icon = document.querySelector('.hamburger-menu');
+      menu.classList.toggle('active');
+      icon.classList.toggle('active');
+    }
+
+    function navigateTo(page) {
+      document.body.classList.add('page-flip');
+      setTimeout(() => {
+        window.location.href = page;
+      }, 1000);
+    }
+
+    // Mostrar storytelling ao clicar
+    document.querySelector(".btn-start").addEventListener("click", () => {
+      document.getElementById("storytelling").style.display = "block";
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    });
+
+    // Escolhas do storytelling
+    function choosePath(option) {
+      const result = document.getElementById("story-result");
+      if (option === "pilares") {
+        result.innerHTML = `<strong>🌍 Os 3 Pilares da Sustentabilidade</strong><br>Social, Ambiental e Econômico equilibrados para um futuro justo.`;
+      } else if (option === "10rs") {
+        result.innerHTML = `<strong>🔁 Os 10 R’s</strong><br>Repensar, Recusar, Reduzir, Reutilizar, Reciclar, Reparar, Restaurar, Remanufaturar, Redirecionar, Responsabilizar.`;
+      } else if (option === "logistica") {
+        result.innerHTML = `<strong>🚛 Logística Reversa</strong><br>Empresas recolhem produtos usados para reaproveitamento.`;
+      } else if (option === "lixo") {
+        result.innerHTML = `<strong>🗑️ Para Onde Vai o Lixo?</strong><br>Aterros, reciclagem, incineração.`;
+      } else if (option === "tempo") {
+        result.innerHTML = `<strong>⏳ Tempo de Decomposição</strong><br>Papel: 6 meses • Plástico: 400 anos • Vidro: 1.000 anos.`;
+      } else if (option === "clima") {
+        result.innerHTML = `<strong>🌡️ Aquecimento Global</strong><br>O excesso de CO₂ intensifica o efeito estufa e aquece o planeta.`;
+      } else if (option === "pegada") {
+        result.innerHTML = `<strong>🧮 Pegada de Carbono</strong><br>Transporte, alimentação e consumo geram CO₂. Reduza sua pegada com escolhas conscientes.`;
+      }
+    }
+  </script>
+</body>
+</html>

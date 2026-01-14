@@ -1,0 +1,276 @@
+/* ===== Estilo geral ===== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: url('https://th.bing.com/th/id/R.269c6e0879ccbe2aea16511eb3d4acd1?rik=PkJWHRUIVFDKkg&pid=ImgRaw&r=0') no-repeat center center fixed;
+  background-size: cover;
+  background-color: #111;
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+/* ===== Cabeçalho ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.9), rgba(0,0,0,0.7));
+  border-bottom: 2px solid #32cd32;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+.logo-title-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-circular {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 0 15px rgba(144,238,144,0.7);
+}
+
+.logo-title-group h1 {
+  font-size: 1.8em;
+  margin: 0;
+  color: #90ee90;
+  text-shadow: 0 0 15px rgba(144,238,144,0.9);
+}
+
+/* ===== Ícone hambúrguer ===== */
+.hamburger-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.hamburger-menu span {
+  width: 30px;
+  height: 4px;
+  background-color: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* ===== Menu lateral ===== */
+.main-navigation {
+  position: absolute;
+  top: 70px;
+  right: 30px;
+  background-color: rgba(0, 0, 0, 0.95);
+  border-radius: 12px;
+  overflow: hidden;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s ease;
+  z-index: 1000;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+}
+
+.main-navigation.active {
+  transform: scaleY(1);
+}
+
+.main-navigation ul {
+  list-style: none;
+  margin: 0;
+  padding: 20px 0;
+}
+
+.main-navigation ul li {
+  margin: 10px 0;
+}
+
+.main-navigation ul li a {
+  display: block;
+  padding: 12px 25px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: background 0.3s ease, padding-left 0.3s ease;
+}
+
+.main-navigation ul li a:hover {
+  background-color: #32cd32;
+  padding-left: 30px;
+}
+
+/* ===== 📌 Botão de adicionar ponto ===== */
+.toggle-form-button {
+  text-align: center;
+  margin: 30px auto;
+}
+
+.toggle-form-button button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #32cd32, #228b22);
+  color: #fff;
+  font-size: 1.1em;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(50,205,50,0.5);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.toggle-form-button button:hover {
+  transform: scale(1.07);
+}
+
+/* ===== Área do formulário ===== */
+/* ===== Área do formulário ===== */
+.form-container {
+  width: 100%;
+  max-width: 700px;                      /* largura máxima mais ampla */
+  margin: 40px auto;                     /* centralizado com espaçamento vertical */
+  background-color: rgba(0,0,0,0.75);
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 20px rgba(50,205,50,0.4);
+  overflow: hidden;
+  transition: max-height 0.6s ease, opacity 0.6s ease;
+}
+
+/* Estado fechado */
+.hidden {
+  max-height: 0;
+  opacity: 0;
+  padding: 0;
+}
+
+/* Estado aberto */
+.visible {
+  max-height: 1000px;
+  opacity: 1;
+}
+
+/* Título do formulário */
+.form-container h3 {
+  color: #ffd700;
+  margin-bottom: 25px;
+  text-align: center;
+  font-size: 1.5em;
+  text-shadow: 0 0 10px rgba(255,215,0,0.7);
+}
+
+/* Campos do formulário */
+.form-container input,
+.form-container select,
+.form-container textarea {
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1em;
+  background-color: rgba(255,255,255,0.95);
+  color: #333;
+}
+
+.form-container textarea {
+  resize: none;
+  height: 100px;
+}
+
+/* Botão de envio */
+.form-container button {
+  background: linear-gradient(135deg, #32cd32, #228b22);
+  color: #fff;
+  border: none;
+  padding: 14px;
+  font-size: 1.1em;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.form-container button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #228b22, #32cd32);
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 768px) {
+  .form-container {
+    max-width: 90%;
+    padding: 20px;
+  }
+
+  .form-container h3 {
+    font-size: 1.3em;
+  }
+
+  .form-container input,
+  .form-container select,
+  .form-container textarea {
+    padding: 12px;
+    font-size: 0.95em;
+  }
+}
+
+/* ===== Container do mapa ===== */
+/* ===== Container do mapa ===== */
+#map {
+  height: 500px;                 /* altura padrão em desktop */
+  width: 100%;                   /* ocupa toda a largura disponível */
+  max-width: 1200px;             /* largura máxima para manter agrupado */
+  margin: 30px auto;             /* centraliza e dá respiro */
+  border-radius: 20px;           /* cantos arredondados */
+  border: 3px solid #32cd32;     /* borda verde elegante */
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6); /* sombra suave */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito ao passar o mouse sobre o mapa */
+#map:hover {
+  transform: scale(1.01);        /* leve zoom */
+  box-shadow: 0 10px 25px rgba(50,205,50,0.5); /* destaque verde */
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 1024px) {
+  #map {
+    height: 400px;               /* altura ajustada para tablets */
+    max-width: 95%;              /* ocupa quase toda a largura */
+    border-radius: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  #map {
+    height: 300px;               /* altura ajustada para celulares */
+    max-width: 100%;
+    border-radius: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  #map {
+    height: 220px;               /* altura menor em telas muito pequenas */
+    border-radius: 12px;
+  }
+}
+
+
+/* ===== Rodapé ===== */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.6);
+  font-size: 0.9em;
+}
+/* ===== Animações e efeitos ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

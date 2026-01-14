@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoPlay Interativo - Mapa</title>
+
+  <!-- Ícone da aba -->
+  <link rel="icon" type="image/jpeg" href="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg">
+
+  <!-- Fonte moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Biblioteca Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <link rel="stylesheet" href="mapa.css">
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="header">
+    <div class="logo-title-group">
+      <img src="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg" 
+           alt="Logo EcoPlay" class="logo-circular">
+      <h1>EcoPlay - Mapa Interativo</h1>
+    </div>
+    <div class="hamburger-menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- Menu lateral -->
+  <nav class="main-navigation" id="mainMenu">
+    <ul>
+      <li><a href="index.html">📖 Storytelling</a></li>
+      <li><a href="dashboard.html">📊 Dashboard</a></li>
+      <li><a href="games.html">🎮 Mini-jogos</a></li>
+      <li><a href="mapa.html">🗺️ Mapa Interativo</a></li>
+      <li><a href="colaborativo.html">🤝 Plataforma Colaborativa</a></li>
+    </ul>
+  </nav>
+
+  <!-- Conteúdo principal -->
+  <main class="map-section">
+    <h2>🌍 Explore pontos sustentáveis na sua região</h2>
+    <p>Clique no mapa para adicionar novos locais que precisam de atenção sustentável.</p>
+
+    <!-- Botão para abrir/fechar formulário -->
+    <div class="toggle-form-button">
+      <button onclick="toggleManualForm()">📌 Adicionar ponto sustentável</button>
+    </div>
+
+    <!-- Formulário oculto inicialmente -->
+    <section id="manualFormContainer" class="form-container hidden">
+      <h3>📌 Adicione um ponto sustentável manualmente</h3>
+      <form id="manualForm">
+        <input type="text" id="manualName" placeholder="Seu nome" required>
+        <input type="text" id="manualCity" placeholder="Cidade" required>
+        <input type="text" id="manualDistrict" placeholder="Bairro" required>
+        <input type="text" id="manualStreet" placeholder="Rua" required>
+        <input type="text" id="manualPlace" placeholder="Local específico (praça, escola, terreno...)" required>
+
+        <input type="text" id="manualTitle" placeholder="Título do local" required>
+        <select id="manualCategory">
+          <option value="Reciclagem">♻️ Reciclagem</option>
+          <option value="Energia">⚡ Energia</option>
+          <option value="Água">💧 Água</option>
+          <option value="Verde">🌳 Área Verde</option>
+        </select>
+        <textarea id="manualDesc" placeholder="Descreva o problema ou sugestão" required></textarea>
+        <button type="submit">Salvar Local</button>
+      </form>
+    </section>
+
+    <!-- Mapa -->
+    <div id="map"></div>
+  </main>
+
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="mapa.js"></script>
+</body>
+</html>

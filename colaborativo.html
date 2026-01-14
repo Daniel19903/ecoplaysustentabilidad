@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Plataforma Colaborativa</title>
+  <link rel="icon" type="image/png" href="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg" />
+  <link rel="stylesheet" href="colaborativo.css" />
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="header">
+    <div class="logo-title-group">
+      <img src="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg" alt="Logo EcoPlay" class="logo-circular" />
+      <h1>🤝 Plataforma Colaborativa</h1>
+    </div>
+    <div class="hamburger-menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- Menu lateral -->
+  <nav class="main-navigation" id="mainMenu">
+    <ul>
+      <li><a href="#" onclick="navigateTo('index.html')">📖 Storytelling</a></li>
+      <li><a href="#" onclick="navigateTo('dashboard.html')">📊 Dashboard</a></li>
+      <li><a href="#" onclick="navigateTo('games.html')">👾 Mini-jogos</a></li>
+      <li><a href="#" onclick="navigateTo('mapa.html')">🗺️ Mapa Interativo</a></li>
+      <li><a href="#" onclick="navigateTo('colaborativo.html')">🤝 Plataforma Colaborativa</a></li>
+    </ul>
+  </nav>
+
+  <!-- Área colaborativa -->
+  <section class="collab-section">
+    <h2>💬 Contribua com ideias e materiais</h2>
+    <p>Ajude a construir a pasta colaborativa do EcoPlay com sugestões, arquivos, links e comentários.</p>
+
+    <button class="btn-new" onclick="toggleForm()">📝 Novo aviso</button>
+
+    <form class="collab-form" id="collabForm" style="display: none;">
+      <input type="text" placeholder="Seu nome completo" required />
+      <textarea placeholder="Escreva um aviso para sua turma..." required></textarea>
+      <input type="url" placeholder="Link (opcional)" />
+      <input type="file" multiple />
+
+      <div class="tool-icons">
+        <button type="button" title="Google Drive" onclick="abrirDrive()"><i class="fab fa-google-drive"></i></button>
+        <button type="button" title="YouTube" onclick="abrirYoutube()"><i class="fab fa-youtube"></i></button>
+        <button type="button" title="Upload"><i class="fas fa-upload"></i></button>
+        <button type="button" title="Link"><i class="fas fa-link"></i></button>
+      </div>
+
+      <div class="actions">
+        <button type="button" onclick="toggleForm()">Cancelar</button>
+        <button type="submit" class="btn-post">Postar</button>
+      </div>
+    </form>
+
+    <div class="restrictions">
+      <p><strong>⚠️ Regras:</strong> Não é permitido conteúdo ilícito, ofensivo ou discriminatório. Todos os envios serão moderados.</p>
+    </div>
+
+    <div class="community-posts">
+      <h3>📌 Contribuições da comunidade:</h3>
+      <div class="post-placeholder">
+        <p>Nenhuma postagem ainda. Seja o primeiro a colaborar!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal YouTube -->
+  <div id="youtubeModal" class="youtube-modal" style="display:none;">
+    <div class="youtube-content">
+      <h3>🔍 Pesquise no YouTube ou cole o link</h3>
+      <input type="text" placeholder="Pesquise no YouTube ou cole o URL" />
+      <div class="youtube-actions">
+        <button onclick="fecharYoutube()">Cancelar</button>
+        <button onclick="confirmarYoutube()">Inserir</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Scripts -->
+  <script type="text/javascript" src="https://apis.google.com/js/api.js"></script>
+  <script type="text/javascript" src="https://apis.google.com/js/platform.js"></script>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js"></script>
+
+  <script>
+    // Configuração do Firebase (substitua pelos dados reais do seu projeto)
+    const firebaseConfig = {
+      apiKey: "SUA_API_KEY",
+      authDomain: "seu-projeto.firebaseapp.com",
+      projectId: "seu-projeto",
+      storageBucket: "seu-projeto.appspot.com",
+      messagingSenderId: "NUMERO",
+      appId: "APP_ID"
+    };
+
+    // Inicializar Firebase
+    const app = firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    function toggleMenu() {
+      document.getElementById("mainMenu").classList.toggle("active");
+    }
+
+    function navigateTo(page) {
+      document.body.classList.add("page-flip");
+      setTimeout(() => {
+        window.location.href = page;
+      }, 1000);
+    }
+
+    function toggleForm() {
+      const form = document.getElementById("collabForm");
+      form.style.display = form.style.display === "none" ? "block" : "none";
+    }
+
+    // YouTube
+    function abrirYoutube() {
+      document.getElementById("youtubeModal").style.display = "flex";
+    }
+    function fecharYoutube() {
+      document.getElementById("youtubeModal").style.display = "none";
+    }
+    function confirmarYoutube() {
+      const link = document.querySelector("#youtubeModal input").value;
+      if (link) {
+        alert("Vídeo adicionado: " + link);
+      }
+      fecharYoutube();
+    }
+
+    // Google Drive Picker (mantido como placeholder)
+    function abrirDrive() {
+      gapi.load('auth', {'callback': onAuthApiLoad});
+      gapi.load('picker', {'callback': onPickerApiLoad});
+    }
+    function onAuthApiLoad() {
+      gapi.auth.authorize(
+        {
+          client_id: "SEU_CLIENT_ID.apps.googleusercontent.com",
+          scope: ['https://www.googleapis.com/auth/drive.file'],
+          immediate: false
+        },
+        handleAuthResult
+      );
+    }
+    function onPickerApiLoad() {}
+    function handleAuthResult(authResult) {
+      if (authResult && !authResult.error) {
+        oauthToken = authResult.access_token;
+        createPicker();
+      }
+    }
+    function createPicker() {
+      if (oauthToken) {
+        const picker = new google.picker.PickerBuilder()
+          .addView(google.picker.ViewId.DOCS)
+          .setOAuthToken(oauthToken)
+          .setDeveloperKey("SUA_API_KEY")
+          .setCallback(pickerCallback)
+          .build();
+        picker.setVisible(true);
+      }
+    }
+    function pickerCallback(data) {
+      if (data.action === google.picker.Action.PICKED) {
+        const file = data.docs[0];
+        alert("Arquivo selecionado: " + file.name + "\nLink: " + file.url);
+      }
+    }
+
+    // Enviar mensagem para Firestore
+    document.getElementById("collabForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const name = this.querySelector("input[type='text']").value;
+      const message = this.querySelector("textarea").value;
+      const link = this.querySelector("input[type='url']").value;
+
+      await db.collection("posts").add({
+        name: name,
+        message: message,
+        link: link,
+        timestamp: new Date()
+      });
+
+      this.reset();
+      toggleForm();
+    });
+
+    // Mostrar mensagens em tempo real
+    db.collection("posts").orderBy("timestamp", "desc").onSnapshot(snapshot => {
+      const postArea = document.querySelector(".community-posts");
+      postArea.innerHTML = "<h3>📌 Contribuições da comunidade:</h3>";
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        const newPost = document.createElement("div");
+        newPost.className = "post";
+        newPost.innerHTML = `<strong>${data.name}</strong><p>${data.message}</p>${data.link ? `<a href="${data.link}" target="_blank">🔗 Link</a>` : ""}`
+        postArea.appendChild(newPost)
+        })
+          })  ;
+  </script>
+</body>
+</html>

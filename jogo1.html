@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reciclagem Divertida - Níveis</title>
+  <link rel="stylesheet" href="jogo1.css">
+</head>
+<body>
+
+  <!-- Cabeçalho principal -->
+  <header class="header">
+    <div class="logo-title-group">
+      <img src="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg" alt="Logo EcoPlay" class="logo-circular">
+      <h1>EcoPlay Interativo</h1>
+    </div>
+    <div class="hamburger-menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- Menu interativo -->
+  <nav class="main-navigation" id="mainMenu">
+    <ul>
+      <li><a href="index.html">📖 Storytelling</a></li>
+      <li><a href="dashboard.html">📊 Dashboard</a></li>
+      <li><a href="games.html">🎮 Mini-jogos</a></li>
+      <li><a href="mapa.html">🗺️ Mapa Interativo</a></li>
+      <li><a href="colaborativo.html">🤝 Plataforma Colaborativa</a></li>
+    </ul>
+  </nav>
+
+  <!-- Área do jogo -->
+  <section class="game-area">
+    <h2>🎮 Reciclagem Divertida</h2>
+    <p>Toque no lixo e depois na lixeira correta!</p>
+    <div class="score" id="score">Pontuação: 0</div>
+    <div class="items" id="items"></div>
+    <div class="bins" id="bins"></div>
+  </section>
+
+  <!-- Script do jogo -->
+  <script>
+    let score = 0;
+    let level = 1;
+    let selectedItem = null;
+
+    const scoreDisplay = document.getElementById("score");
+    const itemsContainer = document.getElementById("items");
+    const binsContainer = document.getElementById("bins");
+
+    const levels = {
+      1: { items: [{ emoji: "📄", type: "papel" }, { emoji: "🧴", type: "plastico" }, { emoji: "🍾", type: "vidro" }], bins: ["papel", "plastico", "vidro"] },
+      2: { items: [{ emoji: "📰", type: "papel" }, { emoji: "🥫", type: "metal" }, { emoji: "🍌", type: "organico" }, { emoji: "📦", type: "papelao" }], bins: ["papel", "metal", "organico", "papelao"] },
+      3: { items: [{ emoji: "🔋", type: "eletronico" }, { emoji: "📱", type: "eletronico" }, { emoji: "🥛", type: "plastico" }, { emoji: "🫙", type: "vidro" }], bins: ["eletronico", "plastico", "vidro"] },
+      4: { items: [{ emoji: "🍕", type: "organico" }, { emoji: "🧻", type: "papel" }, { emoji: "🍶", type: "vidro" }, { emoji: "🛢️", type: "metal" }, { emoji: "📺", type: "eletronico" }], bins: ["organico", "papel", "vidro", "metal", "eletronico"] },
+      5: { items: [{ emoji: "🥤", type: "plastico" }, { emoji: "🍊", type: "organico" }, { emoji: "📚", type: "papel" }, { emoji: "🪫", type: "eletronico" }, { emoji: "🥫", type: "metal" }, { emoji: "📦", type: "papelao" }], bins: ["plastico", "organico", "papel", "eletronico", "metal", "papelao"] },
+      6: { items: [{ emoji: "🍔", type: "organico" }, { emoji: "🧴", type: "plastico" }, { emoji: "📄", type: "papel" }, { emoji: "🪫", type: "eletronico" }, { emoji: "🍾", type: "vidro" }, { emoji: "🛢️", type: "metal" }, { emoji: "📦", type: "papelao" }], bins: ["organico", "plastico", "papel", "eletronico", "vidro", "metal", "papelao"] },
+      7: { items: [{ emoji: "🥛", type: "plastico" }, { emoji: "🍌", type: "organico" }, { emoji: "📰", type: "papel" }, { emoji: "📱", type: "eletronico" }, { emoji: "🍶", type: "vidro" }, { emoji: "🥫", type: "metal" }, { emoji: "📦", type: "papelao" }, { emoji: "🔋", type: "eletronico" }], bins: ["plastico", "organico", "papel", "eletronico", "vidro", "metal", "papelao"] },
+      8: { items: [{ emoji: "🍕", type: "organico" }, { emoji: "🧻", type: "papel" }, { emoji: "🍾", type: "vidro" }, { emoji: "🛢️", type: "metal" }, { emoji: "📺", type: "eletronico" }, { emoji: "🥤", type: "plastico" }, { emoji: "📚", type: "papel" }, { emoji: "🪫", type: "eletronico" }, { emoji: "🥫", type: "metal" }], bins: ["organico", "papel", "vidro", "metal", "eletronico", "plastico"] }
+    };
+
+    function loadLevel(n) {
+      itemsContainer.innerHTML = "";
+      binsContainer.innerHTML = "";
+
+      // Criar itens
+      levels[n].items.forEach(item => {
+        const el = document.createElement("div");
+        el.className = "item";
+        el.textContent = item.emoji;
+        el.dataset.type = item.type;
+
+        // Clique/tap no item
+        el.addEventListener("click", () => {
+          selectedItem = item.type;
+          document.querySelectorAll(".item").forEach(i => i.classList.remove("selected"));
+          el.classList.add("selected");
+        });
+
+        itemsContainer.appendChild(el);
+      });
+
+      // Criar lixeiras
+      levels[n].bins.forEach(type => {
+        const bin = document.createElement("div");
+        bin.className = "bin";
+        bin.dataset.type = type;
+        bin.textContent = type.charAt(0).toUpperCase() + type.slice(1);
+
+        bin.addEventListener("click", () => {
+          if (selectedItem === type) {
+            score += 10;
+            scoreDisplay.textContent = "Pontuação: " + score;
+            if (score >= level * 30 && level < Object.keys(levels).length) {
+              level++;
+              alert("🎉 Nível " + level + " desbloqueado!");
+              loadLevel(level);
+            }
+          } else if (selectedItem) {
+            score -= 5;
+            scoreDisplay.textContent = "Pontuação: " + score;
+          }
+          selectedItem = null;
+          document.querySelectorAll(".item").forEach(i => i.classList.remove("selected"));
+        });
+
+        binsContainer.appendChild(bin);
+      });
+    }
+
+    loadLevel(level);
+
+    function toggleMenu() {
+      document.getElementById("mainMenu").classList.toggle("active");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoPlay Interativo - Missão Sustentável</title>
+  <link rel="icon" type="image/jpeg" href="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg">
+  <link rel="stylesheet" href="jogo3.css">  
+</head>
+<body>
+  <header class="header">
+    <div class="logo-title-group">
+      <img src="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg" alt="Logo EcoPlay" class="logo-circular" />
+      <h1>🌍 Missão Sustentável</h1>
+    </div>
+    <div class="hamburger-menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <nav class="main-navigation" id="mainMenu">
+    <ul>
+         <li><a href="index.html">📖 Storytelling</a></li>
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="games.html">🎮 Mini-jogos</a></li>
+        <li><a href="mapa.html">🗺️ Mapa Interativo</a></li>
+        <li><a href="colaborativo.html">🤝 Plataforma Colaborativa</a></li>
+    </ul>
+  </nav>
+
+  <section class="game-section">
+    <h2>♻️ Jogo de Reciclagem</h2>
+    <p>Classifique os itens corretamente para ajudar a salvar o planeta!</p>
+
+    <div class="score-level">
+      <div class="score-board">
+        <h3>Pontuação: <span id="score">0</span></h3>
+      </div>
+      <div class="level-board">
+        <h3>Nível: <span id="level">1</span></h3>
+      </div>
+    </div>
+
+    <div class="player-name">
+      <label for="playerInput">👤 Nome do jogador:</label>
+      <input type="text" id="playerInput" placeholder="Digite seu nome" />
+      <button onclick="startGame()">Iniciar Missão</button>
+    </div>
+
+    <main class="game-container" style="display:none;">
+      <div id="missionText" class="mission-text">Carregando missão...</div>
+      <div class="options" id="optionsContainer"></div>
+      <div id="feedback" class="feedback"></div>
+      <button id="next-button" class="next-button" onclick="nextMission()">Próxima Missão</button>
+    </main>
+
+    <div id="ranking" class="ranking-container" style="display:none;">
+      <h3>🏆 Ranking dos Heróis Ecológicos</h3>
+      <ul id="rankingList"></ul>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 EcoPlay Interativo | Desenvolvido por Daniel e equipe</p>
+  </footer>
+
+  <script src="jogo3.js"></script>
+</body>
+</html>

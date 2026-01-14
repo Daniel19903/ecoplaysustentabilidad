@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoPlay Interativo - Dashboard</title>
+
+  <!-- Ícone da aba -->
+  <link rel="icon" type="image/jpeg" href="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg">
+
+  <!-- Fonte moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="header">
+    <div class="logo-title-group">
+      <img src="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg" alt="Logo EcoPlay" class="logo-circular">
+      <h1>EcoPlay Interativo - Dashboard</h1>
+    </div>
+
+    <!-- Ícone hambúrguer -->
+    <div class="hamburger-menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- Menu -->
+  <nav class="main-navigation" id="mainMenu">
+    <ul>
+      <li><a href="#" onclick="navigateTo('index.html')">📖 Storytelling</a></li>
+      <li><a href="#" onclick="navigateTo('dashboard.html')">📊 Dashboard</a></li>
+      <li><a href="#" onclick="navigateTo('games.html')">🎮 Mini-jogos</a></li>
+      <li><a href="#" onclick="navigateTo('mapa.html')">🗺️ Mapa Interativo</a></li>
+      <li><a href="#" onclick="navigateTo('colaborativo.html')">🤝 Plataforma Colaborativa</a></li>
+    </ul>
+  </nav>
+
+  <!-- Conteúdo principal -->
+  <section class="dashboard-section">
+    <h2>🌍 Dashboard de Sustentabilidade</h2>
+    <p>Clique nos cards para explorar cada tópico:</p>
+
+    <div class="dashboard-cards">
+      <div class="card" onclick="showTopic(1)">O que é Sustentabilidade</div>
+      <div class="card" onclick="showTopic(2)">Os 10 R’s da Sustentabilidade</div>
+      <div class="card" onclick="showTopic(3)">Logística Reversa</div>
+      <div class="card" onclick="showTopic(4)">Destino do Lixo</div>
+      <div class="card" onclick="showTopic(5)">Tempo de Decomposição</div>
+      <div class="card" onclick="showTopic(6)">Aquecimento Global e Efeito Estufa</div>
+      <div class="card" onclick="showTopic(7)">Pegada de Carbono</div>
+      <div class="card" onclick="showTopic(8)">Indicadores de Sustentabilidade</div>
+    </div>
+
+    <!-- Área de conteúdo dinâmico -->
+    <div id="topic-content" class="topic-content"></div>
+
+    <!-- Gráfico para Soluções Locais e Globais -->
+    <div class="chart-section">
+      <h3>📊 Soluções Locais e Globais</h3>
+      <p>Clique em um dos tópicos do gráfico para ver explicações detalhadas e soluções sustentáveis.</p>
+      <canvas id="solutionsChart"></canvas>
+      <div id="chart-info" class="chart-info"></div>
+    </div>
+  </section>
+
+  <!-- Créditos da equipe -->
+  <footer class="footer">
+    <p>© 2026 EcoPlay Interativo | 👥 Equipe EcoPlay feito no Visual Studio Code</p>
+ <div class="team-credits">
+    <h4>👥 Equipe EcoPlay</h4>
+    <ul>
+      <li>Daniel – programador e desenvolvedor</li>
+      <li>Giovanna – Conteúdo e Pesquisa </li>
+      <li>Letícia – Design e Interface</li>
+      <li>Caio – pesquisa de videos </li>
+      <li>Willian – Gamificação e Interatividade</li>
+    </ul>
+  </div>
+  
+  </footer>
+
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mainMenu');
+      const icon = document.querySelector('.hamburger-menu');
+      menu.classList.toggle('active');
+      icon.classList.toggle('active');
+    }
+
+    function navigateTo(page) {
+      document.body.classList.add('page-flip');
+      setTimeout(() => {
+        window.location.href = page;
+      }, 1000);
+    }
+
+    // Conteúdo dos tópicos
+    function showTopic(num) {
+      const content = document.getElementById("topic-content");
+      switch(num) {
+        case 1:
+          content.innerHTML = "<h3>O que é Sustentabilidade</h3><p>Sustentabilidade é a prática de viver e produzir de forma responsável, garantindo qualidade de vida hoje sem esgotar os recursos do amanhã. Ela se apoia em três pilares principais: ambiental, social e econômico, buscando harmonizar o desenvolvimento humano com a preservação do planeta.</p>";
+          break;
+        case 2:
+          content.innerHTML = "<h3>Os 10 R’s da Sustentabilidade</h3><p>Os 10 R’s da Sustentabilidade são atitudes simples para cuidar do planeta: Repensar nossos hábitos, Recusar o que polui, Reduzir desperdícios, Reutilizar objetos, Reciclar materiais, Reparar em vez de descartar, Remanufaturar peças, Restaurar ambientes, Redirecionar resíduos perigosos e Responsabilizar nossas escolhas.</p>";
+          break;
+        case 3:
+          content.innerHTML = "<h3>Logística Reversa</h3><p>A logística reversa é o processo de recolher produtos ou materiais após o consumo e devolvê-los ao ciclo produtivo ou ao destino correto. Ela garante que resíduos como embalagens, eletrônicos, pneus e baterias não sejam descartados de forma incorreta, reduzindo impactos ambientais e promovendo a economia circular.</p>";
+          break;
+        case 4:
+          content.innerHTML = "<h3>Destino do Lixo</h3><p>O destino do lixo pode ser em aterros sanitários, que armazenam resíduos mas geram poluição; na reciclagem, que reaproveita materiais e reduz impactos; ou na incineração.</p>";
+          break;
+        case 5:
+          content.innerHTML = "<h3>Tempo de Decomposição</h3><p>O tempo de decomposição mostra quanto cada material leva para desaparecer na natureza. O papel se decompõe em cerca de 6 meses, o plástico pode levar até 400 anos, e o vidro demora aproximadamente 1000 anos. Isso evidencia a importância de reciclar e reduzir o uso de descartáveis, já que alguns resíduos permanecem no ambiente por séculos.</p>";
+          break;
+        case 6:
+          content.innerHTML = "<h3>Aquecimento Global e Efeito Estufa</h3><p>O efeito estufa é um fenômeno natural: gases presentes na atmosfera (como dióxido de carbono e metano) funcionam como uma camada que retém parte do calor do sol, mantendo a Terra aquecida e permitindo a vida. Já o aquecimento global é o aumento anormal da temperatura média do planeta, causado pelo excesso desses gases devido a atividades humanas, como a queima de combustíveis fósseis, desmatamento e poluição.</p>";
+          break;
+        case 7:
+          content.innerHTML = "<h3>Pegada de Carbono</h3><p>A pegada de carbono é a quantidade de gases de efeito estufa emitidos pelas nossas atividades diárias, como transporte, consumo de energia e produção de resíduos. Ela pode ser calculada somando essas emissões em toneladas de CO₂. Para reduzir, é importante adotar hábitos como usar transporte coletivo ou bicicleta, economizar energia, reciclar e preferir produtos sustentáveis.</p>";
+          break;
+        case 8:
+          content.innerHTML = "<h3>Indicadores de Sustentabilidade</h3><p>Gráficos e dados reais sobre consumo, reciclagem, energia etc.</p>";
+          break;
+      }
+    }
+
+    // Gráfico Soluções Locais e Globais
+    const ctx = document.getElementById('solutionsChart').getContext('2d');
+    const solutionsChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Reciclagem', 'Energia Limpa', 'Educação Ambiental', 'Políticas Públicas'],
+        datasets: [{
+          label: 'Impacto (%)',
+          data: [70, 60, 50, 80],
+          backgroundColor: ['#32cd32','#228b22','#ffd700','#90ee90']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        onClick: (evt, elements) => {
+          if (elements.length > 0) {
+            const index = elements[0].index;
+            showExplanation(index);
+          }
+        }
+      }
+    });
+
+    function showExplanation(index) {
+      const infoBox = document.getElementById("chart-info");
+      let explanation = "";
+
+      switch(index) {
+        case 0:
+          explanation = "<strong>♻️ Reciclagem (70%)</strong><br>Mostra o impacto positivo de reaproveitar materiais, reduzindo lixo em aterros e economizando recursos naturais.<br><em>➝ Solução:</em> ampliar coleta seletiva e incentivar economia circular.";
+          break;
+        case 1:
+          explanation = "<strong>⚡ Energia Limpa (60%)</strong><br>Representa a importância de fontes renováveis (solar, eólica, biomassa) para reduzir emissões de CO₂.<br><em>➝ Solução:</em> investir em infraestrutura renovável e reduzir dependência de combustíveis fósseis.";
+          break;
+        case 2:
+          explanation = "<strong>📚 Educação Ambiental (50%)</strong><br>Demonstra como conscientizar a população gera mudanças de comportamento duradouras.<br><em>➝ Solução:</em> programas escolares, campanhas comunitárias e plataformas digitais educativas.";
+          break;
+        case 3:
+          explanation = "<strong>🏛️ Políticas Públicas (80%)</strong><br>Indica que leis e regulamentações têm o maior impacto, pois criam condições para mudanças em larga escala.<br><em>➝ Solução:</em> legislar sobre resíduos, emissões e incentivos para práticas sustentáveis.";
+          break;
+      }
+
+      infoBox.innerHTML = explanation;
+      infoBox.classList.add("show");
+    }
+  </script>
+</body>
+</html>

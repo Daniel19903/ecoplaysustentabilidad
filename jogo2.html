@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoPlay Interativo - Energia Limpa</title>
+
+  <!-- Ícone da aba -->
+  <link rel="icon" type="image/jpeg" href="https://img.freepik
+.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg">
+
+
+  <style>
+    /* ===== Base ===== */
+    :root{
+      --green:#32cd32;
+      --green-dark:#065f46;
+      --bg-overlay:rgba(0,0,0,0.7);
+      --text:#fff;
+      --danger:#b00020;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      padding:0;
+      font-family:'Montserrat',sans-serif;
+      background:url('https://th.bing.com/th/id/R.269c6e0879ccbe2aea16511eb3d4acd1?rik=PkJWHRUIVFDKkg&pid=ImgRaw&r=0') no-repeat center center fixed;
+      background-size:cover;
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    /* ===== Header global elegante ===== */
+    .header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:16px 28px;
+      background:var(--bg-overlay);
+      border-bottom:2px solid var(--green);
+      box-shadow:0 0 12px rgba(50,205,50,0.3);
+      backdrop-filter:saturate(1.2) blur(2px);
+    }
+    .logo-title-group{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo-circular{
+      width:56px;height:56px;border-radius:50%;
+      border:2px solid #fff;
+      box-shadow:0 0 8px rgba(255,255,255,0.5);
+      object-fit:cover;
+    }
+    .logo-title-group h1{
+      margin:0;
+      font-size:1.6em;
+      color:var(--green);
+      text-shadow:0 0 10px rgba(50,205,50,0.7);
+      letter-spacing:.3px;
+    }
+
+    /* ===== Menu hambúrguer ===== */
+    .hamburger-menu{
+      display:flex;flex-direction:column;justify-content:space-between;
+      width:28px;height:22px;cursor:pointer;
+    }
+    .hamburger-menu span{
+      display:block;height:3px;width:100%;
+      background:#fff;border-radius:3px;transition:.3s;
+    }
+    .hamburger-menu.active span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+    .hamburger-menu.active span:nth-child(2){opacity:0}
+    .hamburger-menu.active span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+
+    .main-navigation{
+      position:absolute;top:72px;right:28px;
+      display:none;min-width:220px;
+      background:rgba(0,0,0,0.85);
+      padding:16px;border-radius:12px;
+      box-shadow:0 10px 24px rgba(0,0,0,0.4);
+    }
+    .main-navigation.active{display:block}
+    .main-navigation ul{list-style:none;margin:0;padding:0}
+    .main-navigation li{
+      margin:10px 0;opacity:0;transform:translateX(16px);
+      animation:fadeInRight .45s forwards;
+    }
+    .main-navigation li:nth-child(1){animation-delay:.08s}
+    .main-navigation li:nth-child(2){animation-delay:.16s}
+    .main-navigation li:nth-child(3){animation-delay:.24s}
+    .main-navigation a{
+      display:block;padding:10px 14px;border-radius:8px;
+      color:#fff;text-decoration:none;font-weight:700;
+      transition:background .25s, transform .25s;
+    }
+    .main-navigation a:hover{background:var(--green);transform:translateX(4px)}
+    @keyframes fadeInRight{to{opacity:1;transform:translateX(0)}}
+
+    /* ===== Barra de título do jogo ===== */
+    .game-banner{
+      margin:18px auto 8px;
+      max-width:1000px;
+      background:rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.15);
+      border-left:4px solid var(--green);
+      padding:12px 18px;border-radius:12px;
+      text-align:center;
+    }
+    .game-banner h2{margin:0;font-size:1.4em;color:#90ee90}
+
+    /* ===== HUD ===== */
+    .hud{
+      display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+      margin:8px auto 12px;max-width:1000px;
+    }
+    .hud-chip{
+      background:rgba(0,0,0,0.55);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:999px;padding:8px 16px;
+      font-weight:700;color:#e9ffe9;
+      box-shadow:0 0 10px rgba(50,205,50,0.25) inset;
+    }
+
+    /* ===== Barra de energia ===== */
+    .energy-wrap{
+      max-width:1000px;margin:0 auto 14px;padding:0 12px;
+    }
+    #energyBar{
+      width:100%;height:20px;background:#2b2b2b;
+      border-radius:12px;overflow:hidden;border:1px solid #3a3a3a;
+    }
+    #energyFill{
+      width:100%;height:100%;background:linear-gradient(90deg,#2ecc71,#27ae60);
+      transition:width .25s;
+    }
+
+    /* ===== Área do jogo ===== */
+    #gameArea{
+      position:relative;max-width:1000px;height:60vh;min-height:420px;
+      margin:0 auto;background:rgba(224,247,250,0.9);
+      border-top:3px solid var(--green-dark);
+      border-bottom:3px solid var(--green-dark);
+      border-radius:14px;overflow:hidden;
+      box-shadow:0 12px 28px rgba(0,0,0,0.35);
+      backdrop-filter:blur(2px);
+    }
+    .car{
+      position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+      font-size:3em;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.35));
+      transition:left .12s ease-out;
+    }
+    .object{
+      position:absolute;top:-50px;font-size:2em;
+      filter:drop-shadow(0 3px 5px rgba(0,0,0,0.3));
+    }
+
+    /* ===== Controles touch ===== */
+    .controls{
+      display:flex;justify-content:center;gap:18px;flex-wrap:wrap;
+      margin:14px auto 24px;max-width:1000px;
+    }
+    .btn-control{
+      background:var(--green);color:#fff;border:none;
+      padding:14px;border-radius:50%;font-size:1.6em;
+      cursor:pointer;user-select:none;min-width:56px;min-height:56px;
+      box-shadow:0 8px 18px rgba(50,205,50,0.35);
+      transition:transform .15s;
+    }
+    .btn-control:active{transform:scale(0.96)}
+
+    /* ===== Botão de pausa ===== */
+    #pauseBtn{
+      display:block;margin:10px auto 0;padding:10px 18px;
+      background:var(--green-dark);color:#fff;border:none;border-radius:10px;
+      cursor:pointer;font-weight:700;box-shadow:0 6px 14px rgba(0,0,0,0.3);
+    }
+
+    /* ===== Game Over ===== */
+    #gameOver{
+      display:none;text-align:center;margin:18px auto 24px;
+      max-width:600px;background:rgba(0,0,0,0.65);
+      border:1px solid rgba(255,255,255,0.15);
+      border-top:4px solid var(--danger);
+      padding:16px;border-radius:12px;
+    }
+    #gameOver p{margin:0 0 10px;font-size:1.2em;color:#ffdddd}
+    #gameOver button{
+      padding:10px 18px;background:var(--green-dark);color:#fff;
+      border:none;border-radius:10px;cursor:pointer;font-weight:700;
+    }
+
+    /* ===== Responsividade ===== */
+    @media (max-width:768px){
+      .logo-title-group h1{font-size:1.4em}
+      .car{font-size:2.6em}
+      .object{font-size:1.8em}
+      #gameArea{height:52vh;min-height:360px}
+      .btn-control{font-size:1.4em;padding:12px;min-width:52px;min-height:52px}
+    }
+    @media (max-width:480px){
+      .car{font-size:2.2em}
+      .object{font-size:1.6em}
+      #gameArea{height:48vh;min-height:320px}
+      .btn-control{font-size:1.2em;padding:10px;min-width:48px;min-height:48px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="header">
+    <div class="logo-title-group">
+      <img class="logo-circular" src="https://img.freepik.com/vetores-gratis/vetor-de-logotipo-ambiental-de-sustentabilidade-com-texto_53876-112054.jpg?size=626&ext=jpg" alt="Logo EcoPlay">
+      <h1>EcoPlay Interativo</h1>
+    </div>
+    <div class="hamburger-menu" id="hamburger" aria-label="Abrir menu" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+    <nav class="main-navigation" id="mainMenu" aria-label="Navegação principal">
+      <ul>
+        <li><a href="index.html">📖 Storytelling</a></li>
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="games.html">🎮 Mini-jogos</a></li>
+        <li><a href="mapa.html">🗺️ Mapa Interativo</a></li>
+        <li><a href="colaborativo.html">🤝 Plataforma Colaborativa</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Banner do jogo -->
+  <div class="game-banner">
+    <h2>⚡ Energia Limpa — Corrida Sustentável</h2>
+  </div>
+
+  <!-- HUD -->
+  <div class="hud">
+    <div class="hud-chip" id="score">Pontuação: 0</div>
+    <div class="hud-chip" id="level">Nível: 1 / 50</div>
+  </div>
+
+  <!-- Energia -->
+  <div class="energy-wrap">
+    <div id="energyBar"><div id="energyFill"></div></div>
+  </div>
+
+  <!-- Área do jogo -->
+  <div id="gameArea">
+    <div class="car" id="car">🚗</div>
+  </div>
+
+  <!-- Pausa e controles -->
+  <button id="pauseBtn" onclick="togglePause()">⏸️ Pausar</button>
+  <div class="controls">
+    <button class="btn-control" onclick="moveCar('left')" aria-label="Mover para a esquerda">⬅️</button>
+    <button class="btn-control" onclick="moveCar('right')" aria-label="Mover para a direita">➡️</button>
+  </div>
+
+  <!-- Game Over -->
+  <div id="gameOver">
+    <p>💀 Game Over! Energia zerada.</p>
+    <button onclick="resetGame()">🔄 Reiniciar</button>
+  </div>
+
+  <script>
+    // ===== Menu hambúrguer =====
+    const hamburger = document.getElementById('hamburger');
+    const mainMenu = document.getElementById('mainMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mainMenu.classList.toggle('active');
+    });
+    hamburger.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' ') {
+        hamburger.click();
+      }
+    });
+
+    // ===== Elementos do jogo =====
+    const car = document.getElementById("car");
+    const gameArea = document.getElementById("gameArea");
+    const scoreDisplay = document.getElementById("score");
+    const levelDisplay = document.getElementById("level");
+    const energyFill = document.getElementById("energyFill");
+    const gameOverScreen = document.getElementById("gameOver");
+    const pauseBtn = document.getElementById("pauseBtn");
+
+    // ===== Estado =====
+    let score = 0;
+    let energy = 100;
+    let level = 1;
+    const maxLevel = 50;
+
+    let fallSpeed = 5;     // velocidade de queda (px por tick)
+    let spawnInterval = 1400; // intervalo de spawn (ms)
+    let gameInterval = null;
+    let paused = false;
+
+    // ===== Controles teclado =====
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") moveCar("left");
+      if (e.key === "ArrowRight") moveCar("right");
+      if (e.key === " ") togglePause();
+    });
+
+    // ===== Movimento do carro =====
+    function moveCar(direction){
+      const step = 32;
+      const maxLeft = 0;
+      const maxRight = gameArea.offsetWidth - 48; // margem segura
+      if(direction === "left"){
+        car.style.left = Math.max(car.offsetLeft - step, maxLeft) + "px";
+      }else{
+        car.style.left = Math.min(car.offsetLeft + step, maxRight) + "px";
+      }
+    }
+
+    // ===== Criação de objetos =====
+    function createObject(){
+      if(paused) return;
+      const obj = document.createElement("div");
+      obj.classList.add("object");
+      const types = ["☀️","🌬️","💧","🛢️","🌫️"];
+      const type = types[Math.floor(Math.random()*types.length)];
+      obj.textContent = type;
+      obj.style.left = Math.random() * (gameArea.offsetWidth - 50) + "px";
+      gameArea.appendChild(obj);
+
+      let fall = setInterval(() => {
+        if(paused) return;
+        obj.style.top = (obj.offsetTop + fallSpeed) + "px";
+
+        // Saiu da área
+        if(obj.offsetTop > gameArea.offsetHeight){
+          obj.remove();
+          clearInterval(fall);
+          return;
+        }
+
+        // Colisão simples
+        const carRect = car.getBoundingClientRect();
+        const objRect = obj.getBoundingClientRect();
+        const collided = !(carRect.right < objRect.left ||
+                           carRect.left > objRect.right ||
+                           carRect.bottom < objRect.top ||
+                           carRect.top > objRect.bottom);
+
+        if(collided){
+          if(["☀️","🌬️","💧"].includes(type)){
+            score += 10;                 // pontuação base
+            energy = Math.min(100, energy + 5);
+          }else{
+            score = Math.max(0, score - 5);
+            energy = Math.max(0, energy - 20);
+          }
+          updateHUD();
+          obj.remove();
+          clearInterval(fall);
+
+          // Game Over
+          if(energy <= 0){
+            endGame();
+            return;
+          }
+
+          // Próximo nível a cada 50 pontos
+          const nextLevel = Math.floor(score / 50) + 1; // nível começa em 1
+          if(nextLevel > level && nextLevel <= maxLevel){
+            level = nextLevel;
+            applyDifficulty();
+          }
+        }
+      }, 50);
+    }
+
+    // ===== HUD =====
+    function updateHUD(){
+      scoreDisplay.textContent = "Pontuação: " + score;
+      levelDisplay.textContent = "Nível: " + level + " / " + maxLevel;
+      energyFill.style.width = energy + "%";
+    }
+
+    // ===== Dificuldade progressiva =====
+    function applyDifficulty(){
+      // Aumenta velocidade de queda e reduz intervalo de spawn
+      fallSpeed = 5 + (level - 1) * 0.8; // cresce suavemente
+      spawnInterval = Math.max(500, 1400 - (level - 1) * 18); // limite mínimo
+      restartSpawner();
+      // pequeno flash visual opcional
+      gameArea.style.boxShadow = "0 0 0 3px rgba(50,205,50,0.6) inset";
+      setTimeout(()=> gameArea.style.boxShadow = "0 12px 28px rgba(0,0,0,0.35)", 180);
+    }
+
+    // ===== Spawner =====
+    function restartSpawner(){
+      clearInterval(gameInterval);
+      gameInterval = setInterval(createObject, spawnInterval);
+    }
+
+    // ===== Pausa =====
+    function togglePause(){
+      paused = !paused;
+      pauseBtn.textContent = paused ? "▶️ Retomar" : "⏸️ Pausar";
+      if(paused){
+        clearInterval(gameInterval);
+      }else{
+        restartSpawner();
+      }
+    }
+
+    // ===== Game Over =====
+    function endGame(){
+      clearInterval(gameInterval);
+      paused = true;
+      gameOverScreen.style.display = "block";
+    }
+
+    // ===== Reset =====
+    function resetGame(){
+      // Limpa objetos
+      document.querySelectorAll('.object').forEach(o => o.remove());
+      // Estado inicial
+      score = 0; energy = 100; level = 1;
+      fallSpeed = 5; spawnInterval = 1400; paused = false;
+      gameOverScreen.style.display = "none";
+      pauseBtn.textContent = "⏸️ Pausar";
+      updateHUD();
+      applyDifficulty(); // aplica nível 1
+    }
+
+    // ===== Inicialização =====
+    function startGame(){
+      updateHUD();
+      applyDifficulty();
+    }
+    startGame();
+  </script>
+</body>
+</html>

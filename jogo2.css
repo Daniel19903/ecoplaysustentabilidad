@@ -1,0 +1,250 @@
+/* Estilo geral da página do jogo */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: url('https://th.bing.com/th/id/R.269c6e0879ccbe2aea16511eb3d4acd1?rik=PkJWHRUIVFDKkg&pid=ImgRaw&r=0') no-repeat center center fixed;
+  background-size: cover;
+  background-color: #111;
+  color: #e0e0e0;
+  line-height: 1.6;
+  perspective: 1200px;
+}
+
+/* Cabeçalho */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+.logo-title-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-circular {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.logo-title-group h1 {
+  font-size: 1.6em;
+  margin: 0;
+  color: #ffd700; /* dourado para energia */
+}
+
+/* Escolha do dispositivo */
+.device-choice {
+  max-width: 700px;
+  margin: 80px auto;
+  padding: 40px;
+  background-color: rgba(0,0,0,0.6);
+  border-radius: 20px;
+  text-align: center;
+  animation: fadeIn 1.5s ease-in;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.device-choice h2 {
+  color: #ffd700;
+  margin-bottom: 20px;
+  font-size: 1.6em;
+}
+
+.device-choice p {
+  font-size: 1.1em;
+  margin-bottom: 30px;
+}
+
+/* Cards dos botões */
+.device-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.device-button {
+  background-color: rgba(255,255,255,0.1);
+  border: 2px solid #ffd700;
+  border-radius: 15px;
+  padding: 20px 30px;
+  width: 200px;
+  color: #fff;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  text-align: center;
+}
+
+.device-button:hover {
+  transform: translateY(-6px);
+  background-color: rgba(255,255,255,0.2);
+  border-color: #ffa500;
+}
+
+/* Área do jogo */
+.game-area {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: rgba(0,0,0,0.6);
+  border-radius: 15px;
+  text-align: center;
+  animation: fadeIn 1.5s ease-in;
+}
+
+.game-area h2 {
+  color: #ffd700;
+  margin-bottom: 15px;
+}
+
+.game-area p {
+  margin-bottom: 20px;
+}
+
+/* Container do iframe */
+.iframe-container {
+  margin: 20px auto;
+  max-width: 100%;
+}
+
+#game-frame {
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  width: 100%;
+  height: 500px;
+}
+
+/* Botão tela cheia */
+.btn-play {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background-color: #ffd700;
+  color: #111;
+  font-size: 1.1em;
+  cursor: pointer;
+  box-shadow: 0 0 10px #ffd700;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.btn-play:hover {
+  transform: scale(1.1);
+  background-color: #ffa500;
+  color: #fff;
+}
+
+/* Rodapé */
+.footer {
+  margin-top: 100px;
+  padding: 25px;
+  background-color: rgba(0,0,0,0.8);
+  text-align: center;
+  font-size: 0.9em;
+  color: #ccc;
+  border-top: 2px solid #ffd700;
+}
+
+/* Menu lateral */
+.main-navigation {
+  background-color: rgba(0, 0, 0, 0.85);
+  position: fixed;
+  top: 0;
+  right: -250px;
+  width: 250px;
+  height: 100%;
+  transition: right 0.4s ease;
+  z-index: 1000;
+  padding-top: 80px;
+}
+
+.main-navigation.active {
+  right: 0;
+}
+
+.main-navigation ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.main-navigation ul li {
+  margin: 20px 0;
+  opacity: 0;
+  transform: translateX(20px);
+  animation: fadeInRight 0.5s forwards;
+}
+
+.main-navigation ul li:nth-child(1) { animation-delay: 0.1s; }
+.main-navigation ul li:nth-child(2) { animation-delay: 0.2s; }
+.main-navigation ul li:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes fadeInRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.main-navigation ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.1em;
+  padding: 10px 20px;
+  display: block;
+  border-radius: 8px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.main-navigation ul li a:hover {
+  background-color: #ffd700;
+  transform: translateX(5px);
+}
+
+/* Ícone hambúrguer */
+.hamburger-menu {
+  display: flex; 
+  flex-direction: column;  
+  justify-content: space-around; 
+  width: 30px;      
+  height: 25px;     
+  cursor: pointer;   
+  z-index: 1100;     
+}
+
+.hamburger-menu span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: #fff;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body.page-flip {
+  animation: flipPage 1s forwards;
+}
+
+@keyframes flipPage {
+  0% { transform: rotateY(0deg); opacity: 1; }
+  100% { transform: rotateY(-90deg); opacity: 0; }
+}
